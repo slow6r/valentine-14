@@ -1,0 +1,369 @@
+.valentine-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Падающие пиксельные сердечки */
+.falling-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pixel-heart-fall {
+  position: absolute;
+  top: -40px;
+  font-size: 20px;
+  animation: fall linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Пиксельное сердце сверху */
+.pixel-heart-top {
+  font-size: 64px;
+  margin-bottom: 24px;
+  animation: heartPulse 1s ease-in-out infinite;
+  image-rendering: pixelated;
+  z-index: 1;
+}
+
+@keyframes heartPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* Заголовок */
+.valentine-title {
+  font-size: 18px;
+  color: #d63384;
+  text-align: center;
+  line-height: 2;
+  margin-bottom: 40px;
+  text-shadow: 2px 2px 0px #ffb6c1;
+  z-index: 1;
+  max-width: 600px;
+}
+
+/* Контейнер кнопок */
+.buttons-container {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  z-index: 1;
+}
+
+/* Кнопка ДА */
+.btn-yes {
+  font-family: "Press Start 2P", monospace;
+  background: linear-gradient(180deg, #ff69b4, #d63384);
+  color: white;
+  border: 4px solid #c2185b;
+  padding: 16px 32px;
+  font-size: 16px;
+  cursor: pointer;
+  image-rendering: pixelated;
+  box-shadow:
+    4px 4px 0px #a0004d,
+    inset -2px -2px 0px #a0004d,
+    inset 2px 2px 0px #ff8ec4;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 10;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-yes:hover {
+  background: linear-gradient(180deg, #ff85c8, #e0459b);
+  box-shadow:
+    6px 6px 0px #a0004d,
+    inset -2px -2px 0px #a0004d,
+    inset 2px 2px 0px #ff8ec4;
+}
+
+.btn-yes:active {
+  box-shadow:
+    2px 2px 0px #a0004d,
+    inset -2px -2px 0px #a0004d,
+    inset 2px 2px 0px #ff8ec4;
+  transform: translate(2px, 2px);
+}
+
+/* Анимация дрожания */
+.shake-1 {
+  animation: shake 0.5s infinite;
+}
+.shake-2 {
+  animation: shake 0.4s infinite;
+}
+.shake-3 {
+  animation: shake 0.35s infinite;
+}
+.shake-4 {
+  animation: shake 0.3s infinite;
+}
+.shake-5 {
+  animation: shake 0.25s infinite;
+}
+.shake-6 {
+  animation: shake 0.2s infinite;
+}
+.shake-7 {
+  animation: shake 0.15s infinite;
+}
+.shake-8 {
+  animation: shake 0.12s infinite;
+}
+.shake-9 {
+  animation: shake 0.1s infinite;
+}
+.shake-10 {
+  animation: shake 0.08s infinite;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  10% {
+    transform: translate(-2px, -1px) rotate(-1deg);
+  }
+  20% {
+    transform: translate(2px, 1px) rotate(1deg);
+  }
+  30% {
+    transform: translate(-3px, 2px) rotate(0deg);
+  }
+  40% {
+    transform: translate(3px, -1px) rotate(1deg);
+  }
+  50% {
+    transform: translate(-1px, 2px) rotate(-1deg);
+  }
+  60% {
+    transform: translate(2px, 1px) rotate(0deg);
+  }
+  70% {
+    transform: translate(-3px, -2px) rotate(-1deg);
+  }
+  80% {
+    transform: translate(1px, 2px) rotate(1deg);
+  }
+  90% {
+    transform: translate(-1px, -1px) rotate(0deg);
+  }
+}
+
+/* Кнопка НЕТ */
+.btn-no {
+  font-family: "Press Start 2P", monospace;
+  background: linear-gradient(180deg, #ffffff, #fce4ec);
+  color: #d63384;
+  border: 4px solid #f48fb1;
+  padding: 16px 32px;
+  font-size: 14px;
+  cursor: pointer;
+  image-rendering: pixelated;
+  box-shadow:
+    4px 4px 0px #e91e63,
+    inset -2px -2px 0px #f8bbd0,
+    inset 2px 2px 0px #ffffff;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.btn-no:hover {
+  background: linear-gradient(180deg, #fff0f5, #fce4ec);
+}
+
+.btn-no:active {
+  box-shadow:
+    2px 2px 0px #e91e63,
+    inset -2px -2px 0px #f8bbd0,
+    inset 2px 2px 0px #ffffff;
+  transform: translate(2px, 2px);
+}
+
+/* Кнопка-сердечко (когда вторая кнопка превращается) */
+.btn-no.heart-mode {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #f48fb1;
+  box-shadow: 2px 2px 0px #e91e63;
+  animation: heartBeat 0.6s infinite;
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* Модальное окно */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeInDark 1s forwards;
+}
+
+.modal-overlay.with-celebration {
+  animation:
+    fadeInDark 1s forwards,
+    lightenUp 0.5s 0s forwards;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+@keyframes fadeInDark {
+  0% {
+    background: rgba(0, 0, 0, 0);
+  }
+  100% {
+    background: rgba(0, 0, 0, 0.95);
+  }
+}
+
+@keyframes lightenUp {
+  0% {
+    background: rgba(0, 0, 0, 0.95);
+  }
+  100% {
+    background: rgba(0, 0, 0, 0.8);
+  }
+}
+
+.modal-content {
+  text-align: center;
+  color: white;
+  padding: 40px;
+  max-width: 500px;
+}
+
+.modal-text {
+  font-size: 14px;
+  line-height: 2.5;
+  color: #ffb6c1;
+  animation: fadeInText 0.5s ease-in;
+}
+
+.modal-text-final {
+  font-size: 16px;
+  line-height: 2.5;
+  color: white;
+  animation: fadeInText 0.5s ease-in;
+}
+
+.modal-text-final .big-heart {
+  font-size: 64px;
+  display: block;
+  margin-top: 20px;
+  animation: heartPulse 0.8s ease-in-out infinite;
+}
+
+@keyframes fadeInText {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Настоящее конфетти */
+.confetti-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 1001;
+}
+
+.confetti-piece {
+  position: absolute;
+  opacity: 1;
+  animation: confettiBurst ease-out forwards;
+}
+
+.confetti-square {
+  border-radius: 2px;
+}
+
+.confetti-rect {
+  border-radius: 1px;
+}
+
+.confetti-circle {
+  border-radius: 50%;
+}
+
+@keyframes confettiBurst {
+  0% {
+    transform: translate(calc(var(--tx) * 0.15), calc(var(--ty) * 0.15))
+      rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), calc(var(--ty) + 400px)) rotate(var(--rot))
+      scale(0.3);
+    opacity: 0;
+  }
+}
